@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Downtown Gym — cinematic fitness experience in Chak Sharif, Punjab. Call, WhatsApp or get live Google Maps directions.">
+<meta name="theme-color" content="#070909">
+<title>Downtown Gym — Chak Sharif</title>
+
+<style>
+:root{
+  --bg:#050706;--bg2:#0a0d0b;--surface:#0e1310;--surface2:#141b17;
+  --text:#f7faf6;--muted:#a8b0aa;--line:#263129;--lime:#d7ff37;--lime2:#91c20a;
+  --white:#fff;--max:1200px;--r:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  color:var(--text);background:var(--bg);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.55;overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:999;
+  background:linear-gradient(90deg,transparent 49.8%,rgba(255,255,255,.018) 50%,transparent 50.2%);
+  opacity:.35;
+}
+a{color:inherit;text-decoration:none}
+img{width:100%;display:block}
+.container{width:min(var(--max),92%);margin:auto}
+.top{
+  position:fixed;left:0;right:0;top:0;z-index:100;
+  background:rgba(5,7,6,.78);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.07)
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:18px;font-weight:1000;letter-spacing:.15em}
+.brand span{color:var(--lime)}
+.navlinks{display:flex;gap:26px;font-size:13px;color:#d7ddd8}
+.navlinks a:hover{color:var(--lime)}
+.top-call{background:var(--lime);color:#0a0d08;border-radius:999px;padding:11px 17px;font-size:12px;font-weight:1000}
+
+.hero{
+  min-height:100vh;padding:150px 0 90px;display:flex;align-items:center;position:relative;isolation:isolate
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:-2;
+  background:
+    linear-gradient(90deg,rgba(5,7,6,.98) 7%,rgba(5,7,6,.83) 38%,rgba(5,7,6,.16) 76%),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2400&q=95") center/cover;
+  transform:scale(1.03)
+}
+.hero-glow{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 73% 38%,rgba(215,255,55,.18),transparent 24%),
+    radial-gradient(circle at 35% 88%,rgba(215,255,55,.07),transparent 26%),
+    linear-gradient(0deg,var(--bg),transparent 34%);
+}
+.kicker{color:var(--lime);font-size:12px;font-weight:1000;letter-spacing:.24em;text-transform:uppercase;margin-bottom:18px}
+h1{
+  max-width:930px;font-size:clamp(58px,9vw,112px);line-height:.84;
+  letter-spacing:-.065em;text-transform:uppercase
+}
+h1 span{color:var(--lime);text-shadow:0 0 38px rgba(215,255,55,.14)}
+.hero-copy{max-width:650px;color:#c8cfca;font-size:18px;margin:28px 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:15px 22px;border-radius:999px;font-weight:1000;transition:.2s;
+}
+.primary{background:var(--lime);color:#0a0d08}
+.primary:hover{transform:translateY(-2px);box-shadow:0 13px 34px rgba(215,255,55,.16)}
+.outline{border:1px solid #566159;color:#fff}
+.outline:hover{border-color:var(--lime);color:var(--lime)}
+.whatsapp{border:1px solid #456c4d;color:#dcffe0}
+.whatsapp:hover{border-color:#7eea88}
+
+.trust{
+  margin-top:62px;display:flex;flex-wrap:wrap;gap:24px;color:#8f9a92;
+  font-size:12px;text-transform:uppercase;letter-spacing:.1em
+}
+.trust strong{color:#fff;font-size:20px;letter-spacing:0}
+
+section{padding:105px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}
+.section-head h2,.about h2{
+  font-size:clamp(40px,5vw,64px);line-height:.9;letter-spacing:-.055em;text-transform:uppercase
+}
+.section-head p{max-width:480px;color:var(--muted)}
+.eyebrow{font-size:11px;color:var(--lime);font-weight:1000;letter-spacing:.22em;text-transform:uppercase;margin-bottom:13px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+  background:linear-gradient(145deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden
+}
+.service{padding:31px;min-height:250px;position:relative}
+.service:after{content:"";position:absolute;right:20px;bottom:18px;width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--lime));opacity:.45}
+.service .num{color:var(--lime);font-size:11px;font-weight:1000;letter-spacing:.14em}
+.service h3{font-size:27px;margin:46px 0 10px}
+.service p{color:var(--muted);font-size:14px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.visual{min-height:560px;border-radius:var(--r);overflow:hidden;position:relative}
+.visual img{height:100%;object-fit:cover}
+.visual:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 65%,rgba(0,0,0,.55))
+}
+.about{padding:46px}
+.about h2{margin-bottom:20px}
+.about p{color:var(--muted)}
+.checks{list-style:none;display:grid;gap:13px;margin:27px 0}
+.checks li:before{content:"✓";color:var(--lime);font-weight:1000;margin-right:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{border-top:1px solid var(--line);padding-top:12px}
+.stat strong{display:block;font-size:28px}
+.stat small{color:var(--muted);font-size:10px;letter-spacing:.12em}
+
+.gallery{display:grid;grid-template-columns:1.25fr .75fr .75fr;gap:14px}
+.gallery img{height:300px;object-fit:cover;border-radius:18px}
+.gallery img:first-child{height:515px;grid-row:span 2}
+.gallery img:hover{filter:saturate(1.15);transform:scale(1.01);transition:.25s}
+
+.map-wrap{border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.map-frame{width:100%;height:560px;display:block;border:0}
+.map-info{
+  padding:19px 20px;background:#0b100d;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap
+}
+.map-info strong{font-size:18px}
+.map-info small{display:block;color:var(--muted);margin-top:5px;max-width:720px}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hours,.contact{padding:32px}
+.rows{margin-top:13px}
+.row{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row span:last-child{color:var(--lime);font-weight:1000;white-space:nowrap}
+.contact p{color:var(--muted);margin:12px 0 19px}
+.phone{font-size:29px;font-weight:1000;margin-bottom:18px}
+
+.cta{
+  background:linear-gradient(135deg,var(--lime),var(--lime2));
+  color:#080b08;border-radius:30px;padding:58px;
+  display:flex;align-items:center;justify-content:space-between;gap:25px;
+  box-shadow:0 20px 80px rgba(215,255,55,.08)
+}
+.cta h2{font-size:clamp(38px,5vw,64px);line-height:.88;letter-spacing:-.055em;text-transform:uppercase}
+.cta p{margin-top:12px}
+.dark{background:#080b08;color:#fff;padding:14px 21px;border-radius:999px;font-weight:1000;white-space:nowrap}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+.mobile-bar{
+  display:none;position:fixed;left:9px;right:9px;bottom:9px;z-index:150;
+  background:rgba(11,15,12,.95);border:1px solid #39443d;border-radius:999px;padding:8px;
+  backdrop-filter:blur(18px);gap:7px
+}
+.mobile-bar a{flex:1;text-align:center;padding:10px 7px;border-radius:999px;font-weight:1000;font-size:11px}
+.mobile-call{background:var(--lime);color:#0a0d08}.mobile-map{border:1px solid #4f5b53}.mobile-chat{border:1px solid #456c4d}
+
+@media(max-width:850px){
+  .navlinks{display:none}
+  .cards,.split,.info-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery img:first-child{grid-column:span 2;height:380px}
+  .gallery img{height:230px}
+  .visual{min-height:390px}
+  .section-head{display:block}
+  .section-head p{margin-top:16px}
+  .map-frame{height:430px}
+  .cta{display:block;padding:40px}
+  .dark{display:inline-block;margin-top:24px}
+  .mobile-bar{display:flex}
+}
+@media(max-width:520px){
+  h1{font-size:56px}
+  .hero-copy{font-size:16px}
+  .gallery{grid-template-columns:1fr}
+  .gallery img:first-child{grid-column:auto}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats .stat:last-child{grid-column:span 2}
+  .map-frame{height:360px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="container nav">
+    <a class="brand" href="#">DOWNTOWN<span>.</span>GYM</a>
+    <nav class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#map">Live Map</a>
+      <a href="#hours">Hours</a>
+    </nav>
+    <a class="top-call" href="tel:+918566900830">CALL NOW</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="kicker">Chak Sharif • Punjab</div>
+    <h1>Train hard.<br><span>Own your strength.</span></h1>
+    <p class="hero-copy">
+      A cinematic first impression for a focused fitness destination.
+      Build strength, improve fitness and turn consistency into results.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="tel:+918566900830">📞 Call to Join</a>
+      <a class="btn outline" href="https://www.google.com/maps/dir/?api=1&destination=31.9142919%2C75.5009228" target="_blank" rel="noopener">📍 Get Directions</a>
+      <a class="btn whatsapp" href="https://wa.me/918566900830?text=Hi%20Downtown%20Gym%2C%20I%27m%20interested%20in%20membership." target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="trust">
+      <span><strong>4.9★</strong> Google rating</span>
+      <span><strong>11</strong> Reviews</span>
+      <span><strong>7 DAYS</strong> Open weekly</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">Train with purpose</div><h2>Built for<br>progress.</h2></div>
+      <p>Clear value propositions, strong visual hierarchy and high-intent CTAs designed to move visitors from interest to contact.</p>
+    </div>
+    <div class="cards">
+      <article class="card service"><div class="num">01 / STRENGTH</div><h3>Build Strength</h3><p>Progressive resistance training to help you become stronger, more capable and more confident.</p></article>
+      <article class="card service"><div class="num">02 / FITNESS</div><h3>Get Fitter</h3><p>Improve conditioning, stamina and everyday performance with focused, repeatable workouts.</p></article>
+      <article class="card service"><div class="num">03 / ROUTINE</div><h3>Stay Consistent</h3><p>Turn training into a sustainable habit with a gym experience designed for regular attendance.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container split">
+    <div class="visual">
+      <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=2400&q=95" alt="Athlete strength training in gym">
+    </div>
+    <div class="card about">
+      <div class="eyebrow">Why Downtown Gym</div>
+      <h2>A stronger<br>every day.</h2>
+      <p>Designed around a simple idea: show up, train with purpose and keep getting better.</p>
+      <ul class="checks">
+        <li>Strength and fitness focused training</li>
+        <li>Motivating workout environment</li>
+        <li>Convenient Chak Sharif location</li>
+        <li>Early morning and evening access</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><strong>4.9★</strong><small>RATING</small></div>
+        <div class="stat"><strong>11</strong><small>REVIEWS</small></div>
+        <div class="stat"><strong>7 DAYS</strong><small>WEEKLY</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">Cinematic gallery</div><h2>Show up.<br>Level up.</h2></div>
+      <p>High-resolution cinematic gym imagery creates the premium visual feel without forcing huge 32K files onto the visitor's device.</p>
+    </div>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2400&q=95" alt="Cinematic modern gym interior">
+      <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1800&q=95" alt="Fitness training session">
+      <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1800&q=95" alt="Strength workout">
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">Live business location</div><h2>Find us<br>on Google Maps.</h2></div>
+      <p>Interactive Google Maps is embedded directly into the page, with a prominent one-click route for visitors ready to come in.</p>
+    </div>
+    <div class="card map-wrap">
+      <iframe
+        class="map-frame"
+        title="Downtown Gym live Google Maps location"
+        src="https://www.google.com/maps?q=31.9142919,75.5009228&z=17&output=embed"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <div class="map-info">
+        <div>
+          <strong>Downtown Gym</strong>
+          <small>VPO, Chak Sharif, Punjab 143528, India</small>
+        </div>
+        <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=31.9142919%2C75.5009228" target="_blank" rel="noopener">📍 Open Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="container info-grid">
+    <div class="card hours">
+      <div class="eyebrow">Opening hours</div>
+      <h2 style="font-size:36px">Train around<br>your day.</h2>
+      <div class="rows">
+        <div class="row"><span>Monday</span><span>5:00 AM – 8:00 PM</span></div>
+        <div class="row"><span>Tuesday</span><span>5:00 AM – 8:00 PM</span></div>
+        <div class="row"><span>Wednesday</span><span>5:00 AM – 8:00 PM</span></div>
+        <div class="row"><span>Thursday</span><span>5:00 AM – 8:00 PM</span></div>
+        <div class="row"><span>Friday</span><span>5:00 AM – 8:00 PM</span></div>
+        <div class="row"><span>Saturday</span><span>5:00 AM – 8:00 PM</span></div>
+        <div class="row"><span>Sunday</span><span>5:00 PM – 9:00 PM</span></div>
+      </div>
+    </div>
+    <div class="card contact" id="contact">
+      <div class="eyebrow">Contact</div>
+      <h2 style="font-size:36px">Ready to<br>get started?</h2>
+      <p>VPO, Chak Sharif, Punjab 143528, India</p>
+      <div class="phone">085669 00830</div>
+      <div class="actions">
+        <a class="btn primary" href="tel:+918566900830">Call Now</a>
+        <a class="btn outline" href="https://www.google.com/maps/dir/?api=1&destination=31.9142919%2C75.5009228" target="_blank" rel="noopener">Directions</a>
+      </div>
+      <p style="font-size:12px;margin-top:19px">Please reconfirm live business hours before publishing this as the final commercial website.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <div><h2>Your strongest<br>self is earned.</h2><p>Stop waiting. Start training.</p></div>
+      <a class="dark" href="tel:+918566900830">CALL 085669 00830</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer">
+    <div><strong style="color:#fff">DOWNTOWN.GYM</strong><br>Chak Sharif, Punjab</div>
+    <div>© 2026 Downtown Gym • Website concept</div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="mobile-call" href="tel:+918566900830">📞 CALL</a>
+  <a class="mobile-map" href="https://www.google.com/maps/dir/?api=1&destination=31.9142919%2C75.5009228" target="_blank" rel="noopener">📍 MAP</a>
+  <a class="mobile-chat" href="https://wa.me/918566900830?text=Hi%20Downtown%20Gym%2C%20I%27m%20interested%20in%20membership." target="_blank" rel="noopener">💬 CHAT</a>
+</div>
+
+</body>
+</html>
